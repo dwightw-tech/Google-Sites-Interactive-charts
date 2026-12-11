@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian AI Sovereignty, Capability & Utility Tracker</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-950: #090d16;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --maple-red: #dc2626;
+      --maple-red-dark: #b91c1c;
+      --maple-red-bg: #fef2f2;
+      --maple-red-border: #fecaca;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber-600: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-600: #2563eb;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy-900);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 65%, #172033 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--maple-red);
+      padding: 1.5rem 1.25rem 0 1.25rem;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; }
+    .main-content { padding: 1.5rem 1.25rem 2.5rem 1.25rem; }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .badge-maple { background: rgba(220, 38, 38, 0.18); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.45); }
+    .badge-date { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.16); }
+
+    .header-title { font-size: clamp(1.35rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .header-subtitle { color: #cbd5e1; font-size: 0.92rem; max-width: 820px; margin-top: 0.35rem; }
+
+    .header-stats { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.85rem;
+      min-width: 145px;
+      transition: all 0.2s ease;
+    }
+    .stat-pill.updated { border-color: #34d399; background: rgba(16, 185, 129, 0.14); }
+    .stat-pill-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+    .stat-pill-val { font-size: 1rem; font-weight: 800; color: #ffffff; margin-top: 0.1rem; }
+
+    .nav-tabs { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      padding: 0.7rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .tab-btn.active { background: var(--bg-page); color: var(--navy-900); border-color: var(--bg-page); font-weight: 700; }
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .tab-btn.active .tab-num { background: var(--maple-red); color: #ffffff; }
+
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    .section-header { margin-bottom: 1.25rem; }
+    .section-title { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); letter-spacing: -0.015em; }
+    .section-desc { color: var(--slate-600); font-size: 0.94rem; margin-top: 0.25rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+    .promise-card { border-top: 4px solid var(--emerald-600); }
+    .warning-card { border-top: 4px solid var(--maple-red); }
+    .fiscal-banner-card { margin-top: 1.35rem; border-top: 4px solid var(--blue-600); background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .card-kicker { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; display: block; }
+    .kicker-emerald { color: var(--emerald-700); }
+    .kicker-red { color: var(--maple-red); }
+    .kicker-blue { color: var(--blue-600); }
+
+    .bullet-list { list-style: none; margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .bullet-list li { padding-left: 1.35rem; position: relative; font-size: 0.91rem; color: var(--navy-800); }
+    .bullet-list li::before { content: ""; position: absolute; left: 0; top: 0.45rem; width: 8px; height: 8px; border-radius: 999px; }
+    .promise-list li::before { background: var(--emerald-600); }
+    .warning-list li::before { background: var(--maple-red); }
+
+    .callout-box {
+      margin-top: 1rem;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--navy-800);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.87rem;
+      color: var(--navy-800);
+    }
+
+    .fiscal-pillar-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .fiscal-pillar-box h4 { font-size: 0.88rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.35rem; }
+    .fiscal-pillar-box p { font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; }
+
+    .outcome-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .outcome-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .outcome-card.selected[data-zone="safe"] { border-color: var(--emerald-600); background: var(--emerald-bg); }
+    .outcome-card.selected[data-zone="danger"] { border-color: var(--maple-red); background: var(--maple-red-bg); }
+
+    .outcome-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+    .tag-safe { background: var(--emerald-bg); color: var(--emerald-700); border: 1px solid var(--emerald-border); }
+    .tag-warn { background: var(--amber-bg); color: var(--amber-600); border: 1px solid var(--amber-border); }
+    .tag-danger { background: var(--maple-red-bg); color: var(--maple-red-dark); border: 1px solid var(--maple-red-border); }
+    .outcome-title { font-size: 1.05rem; font-weight: 800; color: var(--navy-900); }
+    .outcome-sub { font-size: 0.84rem; color: var(--slate-600); margin-top: 0.35rem; }
+    .outcome-cta { margin-top: 0.85rem; font-size: 0.78rem; font-weight: 700; color: var(--navy-700); display: flex; justify-content: space-between; }
+
+    .outcome-detail-panel {
+      margin-top: 1.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1rem; }
+    @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-box { background: var(--bg-subtle); border-radius: var(--radius-md); padding: 0.95rem; border: 1px solid var(--border-light); }
+    .detail-box h4 { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-600); margin-bottom: 0.4rem; }
+    .detail-box p { font-size: 0.9rem; color: var(--navy-900); }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+    .btn-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 0.2rem;
+    }
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--bg-card); color: var(--navy-900); box-shadow: var(--shadow-sm); font-weight: 700; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    table.score-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 820px; }
+    table.score-table th {
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1rem;
+    }
+    table.score-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-light); font-size: 0.88rem; vertical-align: middle; }
+    table.score-table tr:hover td { background: #f8fafc; }
+    .provider-name { font-weight: 800; font-size: 0.95rem; color: var(--navy-900); }
+    .provider-model { font-size: 0.8rem; color: var(--slate-600); font-weight: 600; }
+    .origin-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.25rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-med);
+    }
+    .origin-ca { background: var(--maple-red-bg); color: var(--maple-red-dark); border-color: var(--maple-red-border); }
+    .metric-bar-bg { width: 100%; height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+    .metric-bar-fill { height: 100%; border-radius: 999px; }
+    .score-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .chip-low { background: var(--maple-red-bg); color: var(--maple-red-dark); border: 1px solid var(--maple-red-border); }
+    .chip-mid { background: var(--amber-bg); color: var(--amber-600); border: 1px solid var(--amber-border); }
+    .chip-high { background: var(--emerald-bg); color: var(--emerald-700); border: 1px solid var(--emerald-border); }
+
+    .audit-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 768px) { .audit-summary-strip { grid-template-columns: 1fr; } }
+    .audit-kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .audit-kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-600); font-weight: 700; }
+    .audit-kpi-val { font-size: 1.4rem; font-weight: 800; font-family: var(--font-mono); margin-top: 0.2rem; color: var(--navy-900); }
+
+    .gate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .gate-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
+    .gate-title { font-weight: 800; font-size: 0.98rem; color: var(--navy-900); }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.88rem;
+    }
+    .check-toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border-med);
+      background: var(--bg-subtle);
+      color: var(--navy-900);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .check-toggle-btn.pass { background: var(--emerald-bg); color: var(--emerald-700); border-color: var(--emerald-border); }
+    .check-toggle-btn.fail { background: var(--maple-red-bg); color: var(--maple-red-dark); border-color: var(--maple-red-border); }
+
+    .sim-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.25rem; }
+    @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+    .slider-block { margin-bottom: 1.1rem; }
+    .slider-label-row { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--maple-red); cursor: pointer; }
+    .sim-output-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .sim-out-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-600); font-weight: 700; }
+    .sim-out-val { font-size: 1.3rem; font-weight: 800; font-family: var(--font-mono); color: var(--navy-900); margin-top: 0.15rem; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-maple">&#127809; Canadian AI Governance Research Tracker</span>
+            <span class="badge badge-date">December 2026 Benchmark &amp; Fiscal Model</span>
+          </div>
+          <h1 class="header-title">Canadian AI Sovereignty, Capability &amp; Utility Tracker</h1>
+          <p class="header-subtitle">Foundation Research Dashboard &bull; December 2026 Benchmark &amp; Public-Utility Compliance Framework</p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-pill" id="pill-gates">
+            <div class="stat-pill-label">Active Regime / Gates</div>
+            <div class="stat-pill-val" id="val-gates">9 Gates / 21 Checks</div>
+          </div>
+          <div class="stat-pill" id="pill-tax">
+            <div class="stat-pill-label">Workforce &amp; Tax Split</div>
+            <div class="stat-pill-val" id="val-tax">1/3 Human + 2/3 Robot Tax</div>
+          </div>
+          <div class="stat-pill" id="pill-cert">
+            <div class="stat-pill-label">Utility Cert. Score</div>
+            <div class="stat-pill-val" id="val-cert">18.0 / 21.0 (85.7%)</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Research Tracker Sections">
+        <button class="tab-btn active" data-sec="1"><span class="tab-num">1</span> Executive Framework &amp; Control Spectrum</button>
+        <button class="tab-btn" data-sec="2"><span class="tab-num">2</span> Model Scorecard &amp; Benchmarks</button>
+        <button class="tab-btn" data-sec="3"><span class="tab-num">3</span> 9-Gate / 21-Point Audit Matrix</button>
+        <button class="tab-btn" data-sec="4"><span class="tab-num">4</span> 1/3–2/3 Robot Tax &amp; Utility Simulator</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- SECTION 1 -->
+      <section class="section-panel active" id="section-1">
+        <div class="section-header">
+          <h2 class="section-title">1. Executive Framework &amp; The Control Spectrum</h2>
+          <p class="section-desc">Balancing sovereign compute utility, public-interest governance, and fiscal sustainability in Canadian AI deployment.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card promise-card">
+            <span class="card-kicker kicker-emerald">Public-Interest Promise</span>
+            <h3>Sovereign Public Utility Model</h3>
+            <ul class="bullet-list promise-list">
+              <li><strong>Jurisdictional Ring-Fencing:</strong> Training weights, inference telemetry, and citizen datasets remain under Canadian statutory protection.</li>
+              <li><strong>Open Auditable Infrastructure:</strong> Regulated like hydro-electric and telecom utilities with mandatory safety disclosures and non-discriminatory SME access.</li>
+              <li><strong>Productivity Dividend Capture:</strong> Automated compute displacement recycles into public retraining, healthcare, and sovereign R&amp;D.</li>
+            </ul>
+            <div class="callout-box"><strong>Benchmark Requirement:</strong> Minimum 18.0 / 21.0 across the 9 Governance Gates to qualify for federal procurement and utility licensing.</div>
+          </div>
+
+          <div class="card warning-card">
+            <span class="card-kicker kicker-red">Structural Risk Vector</span>
+            <h3>Branch-Plant API Dependency</h3>
+            <ul class="bullet-list warning-list">
+              <li><strong>Extraterritorial Data Leakage:</strong> Canadian enterprise and public-sector prompts routed through foreign hyperscalers export high-value IP and behavioral telemetry.</li>
+              <li><strong>Rent Extraction Without Tax Base:</strong> Foreign frontier labs capture software margins while eroding domestic payroll and income tax revenues.</li>
+              <li><strong>Single-Point Kill-Switch Exposure:</strong> Critical national infrastructure relies on foreign APIs subject to export controls or unilateral pricing shifts.</li>
+            </ul>
+            <div class="callout-box"><strong>Current Baseline Gap:</strong> Foreign frontier models score high on raw reasoning (88–94%) but lower on sovereign residency &amp; auditability gates.</div>
+          </div>
+        </div>
+
+        <div class="card fiscal-banner-card">
+          <span class="card-kicker kicker-blue">Macro-Fiscal Equilibrium Architecture</span>
+          <h3>The 1/3 Human + 2/3 Robot Tax Stabilization Model</h3>
+          <div class="grid-3" style="margin-top: 0.9rem;">
+            <div class="fiscal-pillar-box">
+              <h4>1. Protected Human Core (1/3)</h4>
+              <p>Preserves high-judgment oversight, clinical sign-off, legal accountability, and civic governance roles with human-in-the-loop floors.</p>
+            </div>
+            <div class="fiscal-pillar-box">
+              <h4>2. Automated Compute Levy (2/3)</h4>
+              <p>Displaced routine cognitive labor is modeled against a 2/3 fiscal replacement benchmark via an Automated Compute &amp; Inference Levy.</p>
+            </div>
+            <div class="fiscal-pillar-box">
+              <h4>3. Sovereign Dividend Pool</h4>
+              <p>Directly funds Canadian compute clusters, bilingual models (English/French/Indigenous), and workforce transition support.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 1.75rem;">
+          <h3 class="section-title" style="font-size: 1.15rem;">Interactive Control Spectrum — Select a Governance Regime</h3>
+          <p class="section-desc">Click any regime card below to inspect legal, fiscal, and operational outcomes (updates the Header status bar).</p>
+        </div>
+
+        <div class="grid-4" id="regime-cards">
+          <div class="outcome-card selected" data-zone="safe" data-id="utility">
+            <div>
+              <span class="outcome-tag tag-safe">Target State</span>
+              <div class="outcome-title">Regulated Sovereign Utility</div>
+              <div class="outcome-sub">Canadian-hosted weights, 18+/21 audit score, 1/3–2/3 fiscal stabilizer active.</div>
+            </div>
+            <div class="outcome-cta"><span>Inspect Regime</span><span>&rarr;</span></div>
+          </div>
+          <div class="outcome-card" data-zone="safe" data-id="hybrid">
+            <div>
+              <span class="outcome-tag tag-warn">Transitional</span>
+              <div class="outcome-title">Audited Hybrid Enclave</div>
+              <div class="outcome-sub">Foreign frontier weights running inside air-gapped Canadian sovereign cloud enclaves.</div>
+            </div>
+            <div class="outcome-cta"><span>Inspect Regime</span><span>&rarr;</span></div>
+          </div>
+          <div class="outcome-card" data-zone="danger" data-id="branch">
+            <div>
+              <span class="outcome-tag tag-danger">High Risk</span>
+              <div class="outcome-title">Unregulated Branch-Plant</div>
+              <div class="outcome-sub">Direct cross-border API calls, zero compute tax, full IP and telemetry leakage.</div>
+            </div>
+            <div class="outcome-cta"><span>Inspect Regime</span><span>&rarr;</span></div>
+          </div>
+          <div class="outcome-card" data-zone="danger" data-id="monopoly">
+            <div>
+              <span class="outcome-tag tag-danger">Critical Failure</span>
+              <div class="outcome-title">Captive Foreign Oligopoly</div>
+              <div class="outcome-sub">Total dependence on 2–3 foreign hyperscalers with uncompensated labor displacement.</div>
+            </div>
+            <div class="outcome-cta"><span>Inspect Regime</span><span>&rarr;</span></div>
+          </div>
+        </div>
+
+        <div class="outcome-detail-panel" id="regime-detail">
+          <h3 id="det-title" style="font-size: 1.1rem; font-weight: 800;">Regulated Sovereign Utility (Target State)</h3>
+          <div class="detail-grid">
+            <div class="detail-box"><h4>Data &amp; Legal Jurisdiction</h4><p id="det-legal">100% Canadian corporate control and physical residency; immune to foreign extraterritorial data orders.</p></div>
+            <div class="detail-box"><h4>Fiscal &amp; Labor Impact</h4><p id="det-fiscal">2/3 Robot Tax replaces lost payroll taxes while 1/3 human oversight floor maintains institutional accountability.</p></div>
+            <div class="detail-box"><h4>Capability &amp; Procurement</h4><p id="det-cap">Eligible for Tier-1 federal healthcare, defense, and crown corporation deployment.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="section-panel" id="section-2">
+        <div class="section-header">
+          <h2 class="section-title">2. Model Scorecard &amp; December 2026 Benchmarks</h2>
+          <p class="section-desc">Comparing frontier reasoning capability against Canadian data residency, open auditability, and bilingual compliance.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="btn-group" id="filter-group">
+            <button class="pill-btn active" data-filter="all">All Providers (5)</button>
+            <button class="pill-btn" data-filter="ca">Canadian Sovereign Only</button>
+            <button class="pill-btn" data-filter="foreign">Foreign Frontier Labs</button>
+          </div>
+          <div class="btn-group" id="sort-group">
+            <button class="pill-btn active" data-sort="composite">Sort: Composite Utility</button>
+            <button class="pill-btn" data-sort="capability">Sort: Raw Capability</button>
+            <button class="pill-btn" data-sort="sovereignty">Sort: Sovereignty Score</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Provider &amp; Flagship Model</th>
+                <th>Raw Capability</th>
+                <th>Sovereignty &amp; Residency</th>
+                <th>21-Gate Audit Score</th>
+                <th>Composite Utility Index</th>
+              </tr>
+            </thead>
+            <tbody id="score-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="section-panel" id="section-3">
+        <div class="section-header">
+          <h2 class="section-title">3. 9-Gate / 21-Point Sovereign Utility Audit Matrix</h2>
+          <p class="section-desc">Click any check button to toggle Pass (1.0 pt) or Fail (0.0 pt) and see live certification scoring in the header.</p>
+        </div>
+
+        <div class="audit-summary-strip">
+          <div class="audit-kpi">
+            <div class="audit-kpi-label">Total Audit Score</div>
+            <div class="audit-kpi-val" id="audit-score-display">18.0 / 21.0</div>
+          </div>
+          <div class="audit-kpi">
+            <div class="audit-kpi-label">Compliance Percentage</div>
+            <div class="audit-kpi-val" id="audit-pct-display">85.7%</div>
+          </div>
+          <div class="audit-kpi">
+            <div class="audit-kpi-label">Utility Qualification (18.0+ Req.)</div>
+            <div class="audit-kpi-val" id="audit-status-display">QUALIFIED</div>
+          </div>
+        </div>
+
+        <div id="audit-gates-container"></div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="section-panel" id="section-4">
+        <div class="section-header">
+          <h2 class="section-title">4. 1/3 Human + 2/3 Robot Tax &amp; Utility Simulator</h2>
+          <p class="section-desc">Adjust human oversight share, automation displacement rate, and compute levy rate to model fiscal balance.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;">Policy &amp; Workforce Parameters</h3>
+            <div class="slider-block">
+              <div class="slider-label-row"><span>Protected Human Core Share</span><span id="lbl-human">33% (1/3)</span></div>
+              <input type="range" id="rng-human" min="10" max="70" value="33" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-label-row"><span>Routine Task Automation Rate</span><span id="lbl-auto">45%</span></div>
+              <input type="range" id="rng-auto" min="0" max="85" value="45" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-label-row"><span>Automated Compute Levy Target</span><span id="lbl-levy">67% (2/3)</span></div>
+              <input type="range" id="rng-levy" min="0" max="100" value="67" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 1rem;">Projected Fiscal &amp; Sovereign Output</h3>
+            <div class="sim-output-box">
+              <div class="sim-out-label">Header Workforce &amp; Tax Summary</div>
+              <div class="sim-out-val" id="sim-header-val">1/3 Human + 2/3 Robot Tax</div>
+            </div>
+            <div class="sim-output-box">
+              <div class="sim-out-label">Estimated Tax Base Replacement Index</div>
+              <div class="sim-out-val" id="sim-replacement-val">90%</div>
+            </div>
+            <div class="sim-output-box" style="margin-bottom: 0;">
+              <div class="sim-out-label">Governance Posture</div>
+              <div class="sim-out-val" id="sim-posture-val" style="font-size: 1rem;">Balanced Sovereign Transition</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const sectionPanels = document.querySelectorAll(".section-panel");
+
+    function setActiveSection(secId) {
+      const target = String(secId || "1");
+      tabButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.sec === target));
+      sectionPanels.forEach(panel => panel.classList.toggle("active", panel.id === `section-${target}`));
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => setActiveSection(btn.dataset.sec));
+    });
+
+    // Section 1 Regime Cards
+    const REGIMES = {
+      utility: {
+        title: "Regulated Sovereign Utility (Target State)",
+        legal: "100% Canadian corporate control and physical residency; immune to foreign extraterritorial data orders.",
+        fiscal: "2/3 Robot Tax replaces lost payroll taxes while 1/3 human oversight floor maintains institutional accountability.",
+        cap: "Eligible for Tier-1 federal healthcare, defense, and crown corporation deployment.",
+        badge: "Sovereign Utility"
+      },
+      hybrid: {
+        title: "Audited Hybrid Enclave (Transitional)",
+        legal: "Zero-retention Canadian enclave hosting with cryptographic key custody held domestically.",
+        fiscal: "Partial inference levy applies; foreign licensing fees still create moderate balance-of-payments outflow.",
+        cap: "Permitted for non-classified enterprise and provincial analytics with mandatory audit logs.",
+        badge: "Hybrid Enclave"
+      },
+      branch: {
+        title: "Unregulated Branch-Plant (High Risk)",
+        legal: "Prompts and fine-tuning data transit US/foreign servers subject to extraterritorial disclosure.",
+        fiscal: "Severe tax base erosion as domestic salaries convert into untaxed foreign SaaS subscriptions.",
+        cap: "Blocked from regulated public sectors under the 9-Gate Utility Compliance Framework.",
+        badge: "Branch-Plant Risk"
+      },
+      monopoly: {
+        title: "Captive Foreign Oligopoly (Critical Failure)",
+        legal: "Complete loss of domestic model training capacity and statutory audit visibility.",
+        fiscal: "Structural fiscal deficit driven by uncompensated white-collar displacement and zero compute levy.",
+        cap: "Vulnerable to unilateral API deprecation, geopolitical export bans, and price hikes.",
+        badge: "Oligopoly Failure"
+      }
+    };
+
+    document.querySelectorAll(".outcome-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".outcome-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        const d = REGIMES[card.dataset.id];
+        document.getElementById("det-title").textContent = d.title;
+        document.getElementById("det-legal").textContent = d.legal;
+        document.getElementById("det-fiscal").textContent = d.fiscal;
+        document.getElementById("det-cap").textContent = d.cap;
+        const gatePill = document.getElementById("val-gates");
+        gatePill.textContent = d.badge;
+        document.getElementById("pill-gates").classList.add("updated");
+      });
+    });
+
+    // Section 2 Model Scorecard
+    const MODELS = [
+      { name: "Cohere", model: "Command A Sovereign (CA-Hosted)", origin: "Canada (Toronto)", isCa: true, capability: 86, sovereignty: 95, gateScore: 19.0 },
+      { name: "Sovereign Public Consortium", model: "Maple-70B Bilingual Open", origin: "Canada (Montreal/Edmonton)", isCa: true, capability: 81, sovereignty: 98, gateScore: 19.5 },
+      { name: "Anthropic", model: "Claude 4.5 Sonnet (Enterprise)", origin: "United States", isCa: false, capability: 93, sovereignty: 42, gateScore: 11.5 },
+      { name: "OpenAI", model: "GPT-5 / o3 Frontier", origin: "United States", isCa: false, capability: 94, sovereignty: 35, gateScore: 10.0 },
+      { name: "Google DeepMind", model: "Gemini 3 Pro", origin: "United States / UK", isCa: false, capability: 93, sovereignty: 44, gateScore: 12.0 }
+    ];
+
+    let currentFilter = "all";
+    let currentSort = "composite";
+
+    function renderTable() {
+      const tbody = document.getElementById("score-tbody");
+      let rows = MODELS.filter(m => currentFilter === "all" ? true : (currentFilter === "ca" ? m.isCa : !m.isCa));
+      rows = rows.map(m => ({ ...m, composite: Math.round((m.capability * 0.4) + (m.sovereignty * 0.6)) }));
+      rows.sort((a, b) => b[currentSort] - a[currentSort]);
+
+      tbody.innerHTML = rows.map(m => {
+        const chipClass = m.composite >= 80 ? "chip-high" : (m.composite >= 65 ? "chip-mid" : "chip-low");
+        const barColor = m.sovereignty >= 80 ? "#059669" : "#dc2626";
+        return `
+          <tr>
+            <td>
+              <div class="provider-name">${m.name}</div>
+              <div class="provider-model">${m.model}</div>
+              <span class="origin-badge ${m.isCa ? 'origin-ca' : ''}">${m.origin}</span>
+            </td>
+            <td>
+              <strong>${m.capability} / 100</strong>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:${m.capability}%; background:#2563eb;"></div></div>
+            </td>
+            <td>
+              <strong>${m.sovereignty} / 100</strong>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:${m.sovereignty}%; background:${barColor};"></div></div>
+            </td>
+            <td><span class="score-chip ${m.gateScore >= 18 ? 'chip-high' : 'chip-low'}">${m.gateScore.toFixed(1)} / 21.0</span></td>
+            <td><span class="score-chip ${chipClass}">${m.composite} / 100</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#filter-group .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-group .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll("#sort-group .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sort-group .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSort = btn.dataset.sort;
+        renderTable();
+      });
+    });
+    renderTable();
+
+    // Section 3 Audit Matrix (21 checks across 9 gates; 18 default passes = 18.0 / 21.0)
+    const GATES = [
+      { gate: "Gate 1: Data Residency", checks: ["Physical storage inside Canada", "No unlogged cross-border replication", "Key custody in Canadian jurisdiction"] },
+      { gate: "Gate 2: Legal Immunity", checks: ["CLOUD Act / foreign subpoena shield", "Canadian statutory compliance"] },
+      { gate: "Gate 3: Bilingual & Indigenous Equity", checks: ["English & French parity", "Indigenous language & cultural safeguards"] },
+      { gate: "Gate 4: Model Auditability", checks: ["Weight / red-team inspection access", "Incident & safety telemetry logs"] },
+      { gate: "Gate 5: Supply Chain Resilience", checks: ["Domestic/allied compute redundancy", "No single-vendor kill-switch"] },
+      { gate: "Gate 6: Labor & Oversight Floor", checks: ["Human-in-the-loop accountability", "Transition & retraining commitment"] },
+      { gate: "Gate 7: Fiscal Contribution", checks: ["Compute / inference tax transparency", "Domestic R&D reinvestment"] },
+      { gate: "Gate 8: SME & Public Access", checks: ["Non-discriminatory API/compute terms", "Public-sector interoperability"] },
+      { gate: "Gate 9: Continuous Verification", checks: ["Annual third-party compliance audit", "Public scorecard disclosure"] }
+    ];
+
+    const checkStates = GATES.flatMap(g => g.checks.map((_, idx) => !(g.gate.startsWith("Gate 4") && idx === 1) && !(g.gate.startsWith("Gate 7") && idx === 0) && !(g.gate.startsWith("Gate 9") && idx === 1)));
+
+    function renderAudit() {
+      const container = document.getElementById("audit-gates-container");
+      let cursor = 0;
+      container.innerHTML = GATES.map(g => {
+        const itemsHtml = g.checks.map(label => {
+          const i = cursor++;
+          const passed = checkStates[i];
+          return `
+            <div class="check-row">
+              <span>${label}</span>
+              <button class="check-toggle-btn ${passed ? "pass" : "fail"}" data-idx="${i}">
+                ${passed ? "PASS (1.0)" : "FAIL (0.0)"}
+              </button>
+            </div>
+          `;
+        }).join("");
+        return `<div class="gate-card"><div class="gate-top"><span class="gate-title">${g.gate}</span></div>${itemsHtml}</div>`;
+      }).join("");
+
+      container.querySelectorAll(".check-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          checkStates[idx] = !checkStates[idx];
+          updateAuditScore();
+          renderAudit();
+        });
+      });
+    }
+
+    function updateAuditScore() {
+      const passedCount = checkStates.filter(Boolean).length;
+      const total = checkStates.length;
+      const score = passedCount.toFixed(1);
+      const pct = ((passedCount / total) * 100).toFixed(1);
+      const qualified = passedCount >= 18;
+
+      document.getElementById("audit-score-display").textContent = `${score} / ${total}.0`;
+      document.getElementById("audit-pct-display").textContent = `${pct}%`;
+      const statusEl = document.getElementById("audit-status-display");
+      statusEl.textContent = qualified ? "QUALIFIED" : "BELOW THRESHOLD";
+      statusEl.style.color = qualified ? "#047857" : "#b91c1c";
+
+      const headerCert = document.getElementById("val-cert");
+      headerCert.textContent = `${score} / ${total}.0 (${pct}%)`;
+      document.getElementById("pill-cert").classList.add("updated");
+    }
+
+    renderAudit();
+    updateAuditScore();
+
+    // Section 4 Simulator
+    const rngHuman = document.getElementById("rng-human");
+    const rngAuto = document.getElementById("rng-auto");
+    const rngLevy = document.getElementById("rng-levy");
+
+    function updateSimulator() {
+      const h = Number(rngHuman.value);
+      const a = Number(rngAuto.value);
+      const l = Number(rngLevy.value);
+
+      document.getElementById("lbl-human").textContent = `${h}%`;
+      document.getElementById("lbl-auto").textContent = `${a}%`;
+      document.getElementById("lbl-levy").textContent = `${l}%`;
+
+      const replacement = Math.min(120, Math.round(((100 - a) + (a * (l / 100))) * 100) / 100);
+      document.getElementById("sim-replacement-val").textContent = `${replacement}%`;
+
+      const summary = `${h}% Human + ${l}% Compute Levy`;
+      document.getElementById("sim-header-val").textContent = summary;
+      document.getElementById("val-tax").textContent = summary;
+      document.getElementById("pill-tax").classList.add("updated");
+
+      let posture = "Balanced Sovereign Transition";
+      if (replacement < 80) posture = "Fiscal Deficit Risk — Raise Levy or Human Floor";
+      else if (replacement >= 95 && h >= 30) posture = "Strong Sovereign & Fiscal Stability";
+      document.getElementById("sim-posture-val").textContent = posture;
+    }
+
+    [rngHuman, rngAuto, rngLevy].forEach(el => el.addEventListener("input", updateSimulator));
+    updateSimulator();
+  </script>
+</body>
+</html>
